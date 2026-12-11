@@ -21,6 +21,10 @@
 /* ── CONFIG ─────────────────────────────────────────── */
 const TEST_OPEN     = true;    // OPEN 11/18 22:4x for Thu 11/19 (Marcos: "Open the test for tomorrow" → test day Thursday 11/19, moved from Fri 11/20). school-clock.js still keeps it shut outside school hours. false = students locked out; only Teacher Access works.
 const SHARE_MODE    = !!window.SHARE_MODE;   // set by share.js — a visitor's link, never a student's
+// A refresh opens at the top of the page (Marcos 12/10, a picture of a refreshed cover cut off at the top: "when i refresh,
+// why is it starting there … im referring to the spot on the page"; 12/11 "Yes, all 38"). Chrome otherwise puts a
+// refreshed page back near where it was scrolled.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const REVIEW_GATE   = false;   // as Dollars and Sense since 11/9 (Marcos: "cancel any that need to continue on review" · "I dont care if
                                // absent students didn't do review") — no one waits for the review. true = all three review parts first.
 /* The Teacher screen (see promptTeacherReview): the PIN holds in this tab; a Try-it link is ?share=…&teach=<part> */
